@@ -65,18 +65,16 @@
     box-shadow: 0 0 3px rgba(0, 123, 255, 0.3);
   }
 
-  /* Footer */
+  /* FOOTER */
   footer {
     position: fixed;
     bottom: 0;
     right: 1em;
   }
-  /* Nav */
+  /* NAV */
   nav {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 0.5em 1em;
   }
 
   nav span {
