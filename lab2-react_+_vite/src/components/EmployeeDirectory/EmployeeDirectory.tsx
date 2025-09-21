@@ -1,11 +1,11 @@
 // This component fetches and displays an employee directory grouped by departments.
 import { useEffect, useState } from "react";
-import type { Department } from "../../types/types";
+import type { DepartmentData } from "../../types/Employee";
 import "./EmployeeDirectory.css";
 
 // This function is responsible for fetching and displaying the employee directory.
 function EmployeeDirectory() {
-  const [departments, setDepartments] = useState<Department[]>([]);
+  const [departments, setDepartments] = useState<DepartmentData[]>([]);
   const [error, setError] = useState("");
 
   useEffect(() => {

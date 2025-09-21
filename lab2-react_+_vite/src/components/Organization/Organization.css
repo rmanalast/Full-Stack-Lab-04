@@ -1,0 +1,37 @@
+.container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 15px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.organization h2 {
+  text-align: center;
+  font-size: 1.4em;
+  margin-bottom: 1em;
+  color: #141414;
+}
+
+.organization ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.organization li {
+  margin-bottom: 0.8em;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.organization li:last-child {
+  border-bottom: none;
+}
+
+.organization strong {
+  color: #141414;
+  display: inline-block;
+  min-width: 250px; /* aligns role titles nicely */
+}
