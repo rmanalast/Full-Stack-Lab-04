@@ -8,7 +8,7 @@ let organizationData: OrganizationData[] = [];
 // Get all organization data
 export async function getOrganizationData(): Promise<OrganizationData[]> {
     if (organizationData.length === 0) {
-        const res = await fetch("../public/organizations.json");
+        const res = await fetch("/organizations.json");
         if (!res.ok) {
             throw new Error("Failed to fetch organization data");
         }

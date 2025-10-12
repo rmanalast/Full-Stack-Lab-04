@@ -8,7 +8,7 @@ let employeeData: DepartmentData[] = [];
 // Get all employee data
 export async function getEmployeeData(): Promise<DepartmentData[]> {
     if (employeeData.length === 0) {
-        const res = await fetch("../public/employees.json");
+        const res = await fetch("/employees.json");
         if (!res.ok) {
             throw new Error("Failed to fetch employee data");
         }
