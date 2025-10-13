@@ -3,31 +3,26 @@ import * as ValidStaffService from "../services/validStaffService";
 
 interface FormValues {
   name: string;
-  role?: string;
   department?: string;
+  role?: string;
 }
 
 export function useEntryForm(initialValues: FormValues) {
   const [formValues, setFormValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
-  // Update form values
-  function handleChange(field: keyof FormValues, value: string) {
-    setFormValues((prev) => ({ ...prev, [field]: value }));
-  }
-
-  // Submit handler that checks if we’re adding employee or role
   async function trySubmit() {
     let result;
 
+    // Add Employee
     if (formValues.department && formValues.name) {
-      // Add Employee
       result = await ValidStaffService.addEmployee(
         formValues.department,
         formValues.name
       );
-    } else if (formValues.role && formValues.name) {
-      // Add Role
+    }
+    // Add Role
+    else if (formValues.role && formValues.name) {
       result = await ValidStaffService.addRole(
         formValues.role,
         formValues.name
@@ -42,7 +37,16 @@ export function useEntryForm(initialValues: FormValues) {
     } else {
       setFormValues(initialValues); // reset form
       setErrors({});
+      alert(
+        formValues.department
+          ? "Employee added successfully!"
+          : "Role added successfully!"
+      );
     }
+  }
+
+  function handleChange(field: keyof FormValues, value: string) {
+    setFormValues((prev) => ({ ...prev, [field]: value }));
   }
 
   return {
